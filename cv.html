@@ -470,9 +470,23 @@
                 a {
                     color: #0052ff !important;
                 }
+                /* A4 is 794px, below the 860px breakpoint, so the responsive
+                   rules would stack the sidebar and cost a whole page. */
+                .cv-body {
+                    grid-template-columns: 1fr 210px !important;
+                    gap: 0 28px !important;
+                }
+                .cv-side {
+                    border-top: none !important;
+                    padding-top: 0 !important;
+                    margin-top: 0 !important;
+                }
                 /* tighter print rhythm so the CV keeps a low page count */
+                html {
+                    font-size: 14px;
+                }
                 :root {
-                    --section-gap: 14px;
+                    --section-gap: 12px;
                 }
                 .exp-entry {
                     margin-bottom: 10px;
@@ -627,6 +641,7 @@
                                 <ul class="exp-bullets">
                                     <li>Own technology end to end for a Brazilian digital account and BaaS platform: architecture, roadmap, vendors, security and the technical side of regulation (<span class="exp-kpi">Central Bank dossier, LGPD</span>).</li>
                                     <li>Took the product from fiat (PIX, boleto, TED) to <span class="exp-kpi">fiat plus crypto</span> with custody and sanctions screening, opened a partner API to B2B clients, and keep the ledger reconciled against the bank.</li>
+                                    <li>Stay close to the code so security, anti-fraud and anti-money-laundering controls are designed into the money path and reviewed by the person accountable for them.</li>
                                 </ul>
                             </div>
 
@@ -639,17 +654,8 @@
                                 <ul class="exp-bullets">
                                     <li>Own the architecture of the core banking and BaaS platform: <span class="exp-kpi">append-only double-entry ledger</span>, idempotent money flows, and partner integrations behind stable internal contracts.</li>
                                     <li>Fiat rails (<span class="exp-kpi">PIX, boleto and card</span>) and crypto rails (<span class="exp-kpi">on-ramp, off-ramp and OTC RFQ</span>) built against BACEN requirements.</li>
-                                </ul>
-                            </div>
-
-                            <div class="exp-entry">
-                                <div class="exp-header">
-                                    <span class="exp-role">Founder & Research Engineer</span>
-                                    <span class="exp-date">Jan 2026 — Present</span>
-                                </div>
-                                <div class="exp-company-loc">Raxion · São Paulo, Brazil / Remote</div>
-                                <ul class="exp-bullets">
-                                    <li>Sovereign <span class="exp-kpi">SVM rollup on Solana</span> for verifiable AI inference, replacing validator voting on answer quality with cryptographic proof.</li>
+                                    <li>KYC, KYB, AML and KYT modeled as blocking states, not afterthoughts.</li>
+                                    <li>Built on Bun with TypeScript and ReScript over PostgreSQL. Hands on the code, not only on the roadmap.</li>
                                 </ul>
                             </div>
 
@@ -662,64 +668,9 @@
                                 <ul class="exp-bullets">
                                     <li>Rebuilt the platform's v2 from scratch: <span class="exp-kpi">ElysiaJS, Bun, Drizzle ORM, PostgreSQL 17</span>.</li>
                                     <li>Built the multi-tenant payment gateway processing PIX, boleto and card, designed for <span class="exp-kpi">$100M+ in projected volume</span>.</li>
-                                </ul>
-                            </div>
-
-                            <div class="exp-entry">
-                                <div class="exp-header">
-                                    <span class="exp-role">Founder</span>
-                                    <span class="exp-date">Aug 2022 — Present</span>
-                                </div>
-                                <div class="exp-company-loc">DEVOLER · Remote</div>
-                                <ul class="exp-bullets">
-                                    <li>Independent engineering practice providing <span class="exp-kpi">Principal-level engineering</span> to fintech, payments and Web3 companies on a fractional and contract basis.</li>
-                                    <li>Full lifecycle delivery: architecture, APIs, real-time processing, infrastructure and production support. Stack: TypeScript (Bun/Node), Rust, Python, PostgreSQL.</li>
-                                </ul>
-                            </div>
-
-                            <div class="exp-entry">
-                                <div class="exp-header">
-                                    <span class="exp-role">Co-Founder & Technical Advisor</span>
-                                    <span class="exp-date">Apr 2025 — Present</span>
-                                </div>
-                                <div class="exp-company-loc">Date a Home Brasil · Rio de Janeiro, Brazil / Remote</div>
-                                <ul class="exp-bullets">
-                                    <li>Equity-holding co-founder advising the company on fundraising, investor conversations and product direction.</li>
-                                </ul>
-                            </div>
-
-                            <div class="exp-entry">
-                                <div class="exp-header">
-                                    <span class="exp-role">Senior Software Engineer</span>
-                                    <span class="exp-date">Apr 2025 — Mar 2026</span>
-                                </div>
-                                <div class="exp-company-loc">Torus Network · Germany / Remote</div>
-                                <ul class="exp-bullets">
-                                    <li>Optimized the Torus token bridge, achieving a <span class="exp-kpi">60–70% reduction in transaction time</span> through a full refactoring and clean-code standards.</li>
-                                    <li>Led CI/CD optimization, reducing build times by <span class="exp-kpi">~85% (5–8 min → &lt;90 sec)</span>.</li>
-                                </ul>
-                            </div>
-
-                            <div class="exp-entry">
-                                <div class="exp-header">
-                                    <span class="exp-role">Senior Software Engineer</span>
-                                    <span class="exp-date">Oct 2022 — Sep 2025</span>
-                                </div>
-                                <div class="exp-company-loc">Codechain · Rio de Janeiro, Brazil / Remote</div>
-                                <ul class="exp-bullets">
-                                    <li>Provided AWS consulting on infrastructure and cloud architecture; later allocated to build Date a Home alongside Codechain's founder and CTO.</li>
-                                </ul>
-                            </div>
-
-                            <div class="exp-entry">
-                                <div class="exp-header">
-                                    <span class="exp-role">Co-Founder & Founding Engineer</span>
-                                    <span class="exp-date">Oct 2022 — Apr 2025</span>
-                                </div>
-                                <div class="exp-company-loc">Date a Home Brasil · Rio de Janeiro, Brazil / Remote</div>
-                                <ul class="exp-bullets">
-                                    <li>Founding engineer of the platform; started while allocated by Codechain alongside its founder and CTO, which is why the two periods overlap.</li>
-                                    <li>Designed the <span class="exp-kpi">microservices architecture</span> with REST APIs, modular services and resilient communication patterns.</li>
+                                    <li>Designed the append-only double-entry ledger with real-time balance calculation and the async event pipeline (RabbitMQ and SSE) for transaction processing and webhook delivery.</li>
+                                    <li>Implemented security controls: AES-256-GCM encryption, TOTP two-factor authentication, device fingerprinting, IP whitelisting.</li>
+                                    <li>Now expanding the BaaS and payments ecosystem with new liquidity provider integrations, coordinating hybrid teams of engineers and AI agents for code review and delivery.</li>
                                 </ul>
                             </div>
 
@@ -732,6 +683,7 @@
                                 <ul class="exp-bullets">
                                     <li>Onda Finance invested in Brokerse and brought it into its holding structure; stepped from the CTO role at Brokerse into the CTO role at Onda.</li>
                                     <li>Owned the technical direction of the group: architecture of the <span class="exp-kpi">banking and crypto rails</span>, integration between the two products, and the engineering decisions behind the consolidation.</li>
+                                    <li>Exited Onda and Brokerse at the same time, since both companies sat under the same holding.</li>
                                 </ul>
                             </div>
 
@@ -744,6 +696,7 @@
                                 <ul class="exp-bullets">
                                     <li>Co-founded Brokerse and led its technology for <span class="exp-kpi">seven years</span>, from the first line of code to the exit.</li>
                                     <li>Owned the architecture and full technical lifecycle of a crypto investment platform with <span class="exp-kpi">copy trading and social trading</span>, later an OTC desk with an RFQ flow for quoting and settling large orders.</li>
+                                    <li>Drove architecture decisions, new products and features, maintenance and production operation alongside the engineering team.</li>
                                 </ul>
                             </div>
                         </div>
@@ -775,7 +728,7 @@
                                         and Cybersecurity</span
                                     >
                                     <span class="exp-date"
-                                        >Nov 2024 — Dec 2025</span
+                                        >Sep 2026 (In progress)</span
                                     >
                                 </div>
                                 <div class="exp-company-loc">
@@ -868,7 +821,7 @@
                                     <span class="skill-tag">Next.js</span>
                                     <span class="skill-tag">React</span>
                                     <span class="skill-tag">Angular</span>
-                                    <span class="skill-tag">Angular Universal</span>
+                                    
                                 </div>
                             </div>
                             <div class="skills-group">
@@ -883,23 +836,15 @@
                                 </div>
                             </div>
                             <div class="skills-group">
-                                <div class="skills-group-label">Data & Cloud</div>
+                                <div class="skills-group-label">Data, Cloud & Delivery</div>
                                 <div class="skills-tags">
                                     <span class="skill-tag">PostgreSQL</span>
                                     <span class="skill-tag">AWS</span>
-                                    <span class="skill-tag">AWS RDS</span>
                                     <span class="skill-tag">Docker</span>
                                     <span class="skill-tag">NGINX</span>
                                     <span class="skill-tag">Terraform</span>
-                                </div>
-                            </div>
-                            <div class="skills-group">
-                                <div class="skills-group-label">Delivery & DevOps</div>
-                                <div class="skills-tags">
-                                    <span class="skill-tag">CircleCI</span>
                                     <span class="skill-tag">CI/CD</span>
                                     <span class="skill-tag">Observability</span>
-                                    <span class="skill-tag">Microservices</span>
                                 </div>
                             </div>
                             <div class="skills-group">
@@ -914,21 +859,7 @@
                                     <span class="skill-tag">CCXT</span>
                                 </div>
                             </div>
-                            <div class="skills-group">
-                                <div class="skills-group-label">Methods</div>
-                                <div class="skills-tags">
-                                    <span class="skill-tag">TDD</span>
-                                    <span class="skill-tag">DDD</span>
-                                    <span class="skill-tag">BDD</span>
-                                    <span class="skill-tag">SOLID</span>
-                                    <span class="skill-tag">Agile</span>
-                                </div>
-                            </div>
-                        </div>
-
-                                                <!-- HIGHLIGHTS -->
-                        <div class="cv-section">
-                            <div class="cv-section-title">Highlights</div>
+                            Highlights</div>
                             <div class="side-item">
                                 <strong>60–70% less time</strong><span>Torus token bridge transaction latency</span>
                             </div>

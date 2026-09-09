@@ -1,7 +1,7 @@
 {
   "name": "Rodrigo Oler",
-  "title": "Rodrigo Oler — Senior Engineer · 3x Co-Founder · 2x CTO",
-  "description": "Senior software engineer, founder, and CTO focused on scalable products, editorial systems, SEO-first publishing, and fast-moving product teams.",
+  "title": "Rodrigo Oler — CTO · 4x Co-Founder · 3x CTO",
+  "description": "CTO, 4x co-founder, and senior software engineer focused on scalable products, editorial systems, SEO-first publishing, and fast-moving product teams.",
   "url": "https://oler.pages.dev",
   "locale": "en",
   "email": "roodrigoprogrammer@gmail.com",
@@ -13,8 +13,8 @@
   "focus": ["TypeScript", "React", "Next.js", "SEO", "AI", "Web3"],
   "metrics": [
     { "value": "14+", "label": "years shipping" },
-    { "value": "3x", "label": "founder" },
-    { "value": "2x", "label": "cto" },
+    { "value": "4x", "label": "founder" },
+    { "value": "3x", "label": "cto" },
     { "value": "$200M+", "label": "volume shipped" }
   ],
   "navigation": [

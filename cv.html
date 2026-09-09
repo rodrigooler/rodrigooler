@@ -3,9 +3,9 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Rodrigo Oler CV — Senior Engineer · 3x Co-Founder · 2x CTO</title>
-        <meta name="description" content="Curriculum vitae for Rodrigo Oler, Senior Software Engineer, 3x Co-Founder, and 2x CTO with experience in TypeScript, Next.js, Angular, Node.js, AWS, AI, Web3, and scalable product engineering." />
-        <meta name="keywords" content="Rodrigo Oler CV, Senior Software Engineer, 3x Co-Founder, 2x CTO, Founding Engineer, TypeScript, Next.js, Angular, Node.js, NestJS, AWS, PostgreSQL, CircleCI, Web3, AI, open source" />
+        <title>Rodrigo Oler CV — CTO · 4x Co-Founder · 3x CTO</title>
+        <meta name="description" content="Curriculum vitae for Rodrigo Oler, 4x Co-Founder and 3x CTO with experience in TypeScript, Next.js, Angular, Node.js, AWS, AI, Web3, and scalable product engineering." />
+        <meta name="keywords" content="Rodrigo Oler CV, Senior Software Engineer, 4x Co-Founder, 3x CTO, Founding Engineer, TypeScript, Next.js, Angular, Node.js, NestJS, AWS, PostgreSQL, CircleCI, Web3, AI, open source" />
         <meta name="author" content="Rodrigo Oler" />
         <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
         <link rel="canonical" href="https://oler.pages.dev/cv.html" />
@@ -13,14 +13,14 @@
         <meta name="theme-color" content="#0d0f18" />
         <meta property="og:type" content="profile" />
         <meta property="og:site_name" content="Rodrigo Oler" />
-        <meta property="og:title" content="Rodrigo Oler CV — Senior Engineer · 3x Co-Founder · 2x CTO" />
-        <meta property="og:description" content="Curriculum vitae for Rodrigo Oler, Senior Software Engineer, 3x Co-Founder, and 2x CTO with experience in TypeScript, Next.js, Angular, Node.js, AWS, AI, Web3, and scalable product engineering." />
+        <meta property="og:title" content="Rodrigo Oler CV — CTO · 4x Co-Founder · 3x CTO" />
+        <meta property="og:description" content="Curriculum vitae for Rodrigo Oler, 4x Co-Founder and 3x CTO with experience in TypeScript, Next.js, Angular, Node.js, AWS, AI, Web3, and scalable product engineering." />
         <meta property="og:url" content="https://oler.pages.dev/cv.html" />
         <meta property="og:image" content="https://oler.pages.dev/og-image.svg" />
-        <meta property="og:image:alt" content="Rodrigo Oler CV — Senior Engineer · 3x Co-Founder · 2x CTO" />
+        <meta property="og:image:alt" content="Rodrigo Oler CV — CTO · 4x Co-Founder · 3x CTO" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Rodrigo Oler CV — Senior Engineer · 3x Co-Founder · 2x CTO" />
-        <meta name="twitter:description" content="Curriculum vitae for Rodrigo Oler, Senior Software Engineer, 3x Co-Founder, and 2x CTO with experience in TypeScript, Next.js, Angular, Node.js, AWS, AI, Web3, and scalable product engineering." />
+        <meta name="twitter:title" content="Rodrigo Oler CV — CTO · 4x Co-Founder · 3x CTO" />
+        <meta name="twitter:description" content="Curriculum vitae for Rodrigo Oler, 4x Co-Founder and 3x CTO with experience in TypeScript, Next.js, Angular, Node.js, AWS, AI, Web3, and scalable product engineering." />
         <meta name="twitter:image" content="https://oler.pages.dev/og-image.svg" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,8 +33,8 @@
                         "@id": "https://oler.pages.dev/#person",
                         "name": "Rodrigo Oler",
                         "alternateName": "Rodrigo Oler Batista Silva",
-                        "jobTitle": "Senior Software Engineer",
-                        "description": "Senior Software Engineer, 3x Co-Founder, and 2x CTO with experience in TypeScript, Next.js, Angular, Node.js, AWS, AI, Web3, and scalable product engineering.",
+                        "jobTitle": "CTO",
+                        "description": "4x Co-Founder and 3x CTO with experience in TypeScript, Next.js, Angular, Node.js, AWS, AI, Web3, and scalable product engineering.",
                         "url": "https://oler.pages.dev/",
                         "image": "https://oler.pages.dev/og-image.svg",
                         "sameAs": [
@@ -59,8 +59,8 @@
                         "@type": "WebPage",
                         "@id": "https://oler.pages.dev/cv.html#webpage",
                         "url": "https://oler.pages.dev/cv.html",
-                        "name": "Rodrigo Oler CV — Senior Engineer · 3x Co-Founder · 2x CTO",
-                        "description": "Curriculum vitae for Rodrigo Oler, Senior Software Engineer, 3x Co-Founder, and 2x CTO with experience in TypeScript, Next.js, Angular, Node.js, AWS, AI, Web3, and scalable product engineering.",
+                        "name": "Rodrigo Oler CV — CTO · 4x Co-Founder · 3x CTO",
+                        "description": "Curriculum vitae for Rodrigo Oler, 4x Co-Founder and 3x CTO with experience in TypeScript, Next.js, Angular, Node.js, AWS, AI, Web3, and scalable product engineering.",
                         "about": {
                             "@id": "https://oler.pages.dev/#person"
                         },
@@ -470,6 +470,18 @@
                 a {
                     color: #0052ff !important;
                 }
+                /* tighter print rhythm so the CV keeps a low page count */
+                :root {
+                    --section-gap: 14px;
+                }
+                .exp-entry {
+                    margin-bottom: 10px;
+                    padding-bottom: 10px;
+                }
+                .exp-bullets li {
+                    line-height: 1.45;
+                    margin-bottom: 2px;
+                }
             }
 
             /* ─── RESPONSIVE ─── */
@@ -615,7 +627,6 @@
                                 <ul class="exp-bullets">
                                     <li>Own technology end to end for a Brazilian digital account and BaaS platform: architecture, roadmap, vendors, security and the technical side of regulation (<span class="exp-kpi">Central Bank dossier, LGPD</span>).</li>
                                     <li>Took the product from fiat (PIX, boleto, TED) to <span class="exp-kpi">fiat plus crypto</span> with custody and sanctions screening, opened a partner API to B2B clients, and keep the ledger reconciled against the bank.</li>
-                                    <li>Stay close to the code so security, anti-fraud and anti-money-laundering controls are designed into the money path and reviewed by the person accountable for them.</li>
                                 </ul>
                             </div>
 
@@ -628,8 +639,6 @@
                                 <ul class="exp-bullets">
                                     <li>Own the architecture of the core banking and BaaS platform: <span class="exp-kpi">append-only double-entry ledger</span>, idempotent money flows, and partner integrations behind stable internal contracts.</li>
                                     <li>Fiat rails (<span class="exp-kpi">PIX, boleto and card</span>) and crypto rails (<span class="exp-kpi">on-ramp, off-ramp and OTC RFQ</span>) built against BACEN requirements.</li>
-                                    <li>KYC, KYB, AML and KYT modeled as blocking states, not afterthoughts.</li>
-                                    <li>Built on Bun with TypeScript and ReScript over PostgreSQL. Hands on the code, not only on the roadmap.</li>
                                 </ul>
                             </div>
 
@@ -641,9 +650,6 @@
                                 <div class="exp-company-loc">Raxion · São Paulo, Brazil / Remote</div>
                                 <ul class="exp-bullets">
                                     <li>Sovereign <span class="exp-kpi">SVM rollup on Solana</span> for verifiable AI inference, replacing validator voting on answer quality with cryptographic proof.</li>
-                                    <li>Designed <span class="exp-kpi">Proof of Inference Quality</span> (convergence scoring between independent model outputs with progressive slashing) and Cognitive Finality, a zk-ML pipeline that makes an inference result as auditable and immutable as a financial transaction.</li>
-                                    <li>Built the inference runtime in Rust on an Agave/SVM fork, the on-chain programs in Anchor (proof, memory, governance), and a Rust agent SDK with hybrid memory between chain and Arweave.</li>
-                                    <li>Architecture, security reviews and part of the implementation produced with orchestrated LLM agents across Rust, TypeScript and Python, with human review as the final gate.</li>
                                 </ul>
                             </div>
 
@@ -656,9 +662,6 @@
                                 <ul class="exp-bullets">
                                     <li>Rebuilt the platform's v2 from scratch: <span class="exp-kpi">ElysiaJS, Bun, Drizzle ORM, PostgreSQL 17</span>.</li>
                                     <li>Built the multi-tenant payment gateway processing PIX, boleto and card, designed for <span class="exp-kpi">$100M+ in projected volume</span>.</li>
-                                    <li>Designed the append-only double-entry ledger with real-time balance calculation and the async event pipeline (RabbitMQ and SSE) for transaction processing and webhook delivery.</li>
-                                    <li>Implemented security controls: AES-256-GCM encryption, TOTP two-factor authentication, device fingerprinting, IP whitelisting.</li>
-                                    <li>Now expanding the BaaS and payments ecosystem with new liquidity provider integrations, coordinating hybrid teams of engineers and AI agents for code review and delivery.</li>
                                 </ul>
                             </div>
 
@@ -670,7 +673,6 @@
                                 <div class="exp-company-loc">DEVOLER · Remote</div>
                                 <ul class="exp-bullets">
                                     <li>Independent engineering practice providing <span class="exp-kpi">Principal-level engineering</span> to fintech, payments and Web3 companies on a fractional and contract basis.</li>
-                                    <li>Current engagements: Clarian Finance (core banking, BaaS, crypto on/off-ramp integrations) and Skyw3b Capital via Takel (platform rebuild, liquidity provider integrations).</li>
                                     <li>Full lifecycle delivery: architecture, APIs, real-time processing, infrastructure and production support. Stack: TypeScript (Bun/Node), Rust, Python, PostgreSQL.</li>
                                 </ul>
                             </div>
@@ -683,7 +685,6 @@
                                 <div class="exp-company-loc">Date a Home Brasil · Rio de Janeiro, Brazil / Remote</div>
                                 <ul class="exp-bullets">
                                     <li>Equity-holding co-founder advising the company on fundraising, investor conversations and product direction.</li>
-                                    <li>Technical advisor on architecture and engineering decisions for the platform I originally built; no longer in day-to-day operations.</li>
                                 </ul>
                             </div>
 
@@ -694,9 +695,7 @@
                                 </div>
                                 <div class="exp-company-loc">Torus Network · Germany / Remote</div>
                                 <ul class="exp-bullets">
-                                    <li>Architected scalable Web3 frontend solutions inside a <span class="exp-kpi">Turborepo + Next.js monorepo</span> supporting core business logic with high availability.</li>
                                     <li>Optimized the Torus token bridge, achieving a <span class="exp-kpi">60–70% reduction in transaction time</span> through a full refactoring and clean-code standards.</li>
-                                    <li>Established the testing strategy with Vitest and React Testing Library for critical transaction modules.</li>
                                     <li>Led CI/CD optimization, reducing build times by <span class="exp-kpi">~85% (5–8 min → &lt;90 sec)</span>.</li>
                                 </ul>
                             </div>
@@ -708,9 +707,6 @@
                                 </div>
                                 <div class="exp-company-loc">Codechain · Rio de Janeiro, Brazil / Remote</div>
                                 <ul class="exp-bullets">
-                                    <li>Worked inside a CTO-led engineering group, moving between internal products, client projects and cloud work.</li>
-                                    <li>Built automation for Autentics to speed up vehicle consultation and registration workflows; rebuilt iCurti with a modern stack, improving performance and maintainability.</li>
-                                    <li>Shipped ArrecadaNet from scratch for the 2024 municipal election fundraising and contributed to SoGestao, a public-data platform for parliamentary spending and amendments.</li>
                                     <li>Provided AWS consulting on infrastructure and cloud architecture; later allocated to build Date a Home alongside Codechain's founder and CTO.</li>
                                 </ul>
                             </div>
@@ -724,8 +720,6 @@
                                 <ul class="exp-bullets">
                                     <li>Founding engineer of the platform; started while allocated by Codechain alongside its founder and CTO, which is why the two periods overlap.</li>
                                     <li>Designed the <span class="exp-kpi">microservices architecture</span> with REST APIs, modular services and resilient communication patterns.</li>
-                                    <li>Delivered the backend in <span class="exp-kpi">Node.js + NestJS</span>, persistence in PostgreSQL on AWS RDS, and traffic optimization with NGINX.</li>
-                                    <li>Built the frontend in Angular with Angular Universal for SSR and maintained the <span class="exp-kpi">CircleCI</span> pipelines for staging and production.</li>
                                 </ul>
                             </div>
 
@@ -738,7 +732,6 @@
                                 <ul class="exp-bullets">
                                     <li>Onda Finance invested in Brokerse and brought it into its holding structure; stepped from the CTO role at Brokerse into the CTO role at Onda.</li>
                                     <li>Owned the technical direction of the group: architecture of the <span class="exp-kpi">banking and crypto rails</span>, integration between the two products, and the engineering decisions behind the consolidation.</li>
-                                    <li>Exited Onda and Brokerse at the same time, since both companies sat under the same holding.</li>
                                 </ul>
                             </div>
 
@@ -751,7 +744,6 @@
                                 <ul class="exp-bullets">
                                     <li>Co-founded Brokerse and led its technology for <span class="exp-kpi">seven years</span>, from the first line of code to the exit.</li>
                                     <li>Owned the architecture and full technical lifecycle of a crypto investment platform with <span class="exp-kpi">copy trading and social trading</span>, later an OTC desk with an RFQ flow for quoting and settling large orders.</li>
-                                    <li>Drove architecture decisions, new products and features, maintenance and production operation alongside the engineering team.</li>
                                 </ul>
                             </div>
                         </div>

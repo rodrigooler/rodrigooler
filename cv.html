@@ -481,6 +481,18 @@
                     padding-top: 0 !important;
                     margin-top: 0 !important;
                 }
+                /* never split a role or a section header across pages */
+                .exp-entry,
+                .side-item,
+                .os-item,
+                .skills-group {
+                    break-inside: avoid;
+                    page-break-inside: avoid;
+                }
+                .cv-section-title {
+                    break-after: avoid;
+                    page-break-after: avoid;
+                }
                 /* tighter print rhythm so the CV keeps a low page count */
                 html {
                     font-size: 14px;
@@ -860,7 +872,11 @@
                                     <span class="skill-tag">CCXT</span>
                                 </div>
                             </div>
-                            Highlights</div>
+                        </div>
+
+                        <!-- HIGHLIGHTS -->
+                        <div class="cv-section">
+                            <div class="cv-section-title">Highlights</div>
                             <div class="side-item">
                                 <strong>$200M+ settled</strong><span>Onda Finance OTC desk in PIX, USD and USDT</span>
                             </div>

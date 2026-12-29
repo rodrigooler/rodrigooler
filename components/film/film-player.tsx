@@ -215,7 +215,7 @@ export function FilmPlayer() {
     for (const type of ['scroll', 'wheel', 'touchmove', 'keydown']) addEventListener(type, loadFull, on);
     addEventListener('scroll', wake, on);
 
-    const observer = new ResizeObserver(measure);
+    const observer = new ResizeObserver(() => requestAnimationFrame(measure));
     observer.observe(root);
     observer.observe(canvas);
 

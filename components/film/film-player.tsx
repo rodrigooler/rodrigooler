@@ -37,7 +37,12 @@ export function FilmPlayer() {
     const abort = new AbortController();
     const on = { signal: abort.signal, passive: true } as const;
 
-    if (!still) root.dataset.motion = '';
+    // Pinned scenes clip below this height, so short screens get plain sections.
+    const short = matchMedia('(max-height: 599px)');
+    let flat = still || short.matches;
+    root.toggleAttribute('data-motion', !flat);
+    // The browser jumped to the hash before the pinned layout made the sections taller.
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
 
     let keys: { y: number; at: number }[] = [];
     let scenes: { el: HTMLElement; y: number; h: number; zoom: HTMLElement[]; steps: HTMLElement[] }[] = [];
@@ -50,6 +55,9 @@ export function FilmPlayer() {
     let last = 0;
 
     const measure = () => {
+      flat = still || short.matches;
+      root.toggleAttribute('data-motion', !flat);
+      if (flat) root.querySelectorAll('[data-scene], [data-zoom], [data-step]').forEach((el) => el.removeAttribute('style'));
       const top = (el: Element) => el.getBoundingClientRect().top + scrollY;
       const all = (q: string) => [...root.querySelectorAll<HTMLElement>(q)];
       keys = all('[data-at]').map((el) => ({ y: top(el), at: Number(el.dataset.at) }));
@@ -62,9 +70,13 @@ export function FilmPlayer() {
       }));
       nodes = all('[data-node]').map((el) => ({ el, y: top(el) }));
       const dpr = Math.min(devicePixelRatio, 2);
-      canvas.width = canvas.clientWidth * dpr;
-      canvas.height = canvas.clientHeight * dpr;
-      drawn = -1;
+      const [w, h] = [Math.round(canvas.clientWidth * dpr), Math.round(canvas.clientHeight * dpr)];
+      if (canvas.width !== w || canvas.height !== h) {
+        // Resizing wipes the canvas, so repaint in the same task.
+        canvas.width = w;
+        canvas.height = h;
+        draw(current);
+      }
       wake();
     };
 
@@ -100,7 +112,7 @@ export function FilmPlayer() {
     const overlay = (y: number) => {
       const vh = innerHeight;
       root.style.setProperty('--progress', String(clamp(y / (root.offsetHeight - vh))));
-      if (still) return;
+      if (flat) return;
       for (const s of scenes) {
         if (y + vh < s.y || y > s.y + s.h) continue;
         const p = clamp((y - s.y) / (s.h - vh));

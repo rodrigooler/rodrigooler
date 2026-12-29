@@ -47,6 +47,7 @@
 
 /* The headline splits apart as the camera moves in */
 .film[data-motion] .hero :is(h1, .badge, .name, .lede, .actions) { opacity: calc(1 - var(--p, 0) * 2.4); }
+.film[data-motion] .hero .actions:focus-within { opacity: 1; }
 .film[data-motion] .hero h1 span { transform: translate3d(calc(var(--p, 0) * -18vw), 0, 0); }
 .film[data-motion] .hero h1 span:nth-child(2) { transform: translate3d(calc(var(--p, 0) * -40vw), 0, 0); }
 .film[data-motion] .hero h1 span:nth-child(3) { transform: translate3d(calc(var(--p, 0) * -8vw), 0, 0); }
@@ -129,6 +130,7 @@
 .faq p { max-width: 44rem; margin: 0; padding-bottom: 30px; font-size: 1.08rem; line-height: 1.6; color: #d6cecb; }
 .film[data-motion] .quiet [data-node] { transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); }
 .film[data-motion] .quiet [data-node]:not([data-lit]) { opacity: 0.4; transform: translate3d(0, 40px, 0); }
+.film[data-motion] .quiet [data-node]:focus-within { opacity: 1; transform: none; }
 
 /* Contact */
 .contact { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: 100svh; padding: 88px var(--gutter); box-sizing: border-box; }

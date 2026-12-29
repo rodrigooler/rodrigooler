@@ -28,7 +28,7 @@ export function Cv() {
           <img src={site.avatar} alt="" width={64} height={64} />
           <address>
             <a href={`mailto:${site.email}`}>{site.email}</a>
-            <span>+55 (016) 99366-2159</span>
+            <span>+55 (16) 99366-2159</span>
             <a href={site.linkedin}>{bare(site.linkedin)}</a>
             <a href={site.github}>{bare(site.github)}</a>
             <a href={site.url}>{bare(site.url)}</a>

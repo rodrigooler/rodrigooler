@@ -1,4 +1,4 @@
-// Facts come from the previous home page (index.html) and the CV (components/cv/content.ts). Do not add figures that are not there.
+// Facts come from the previous home page and the CV (components/cv/content.ts). Do not add figures that are not there.
 export const vitals = [
   { value: '14+', label: 'years building payment infrastructure that has to be correct' },
   { value: '$200M+', label: 'settled at Onda Finance in PIX, USD and USDT' },

@@ -165,8 +165,8 @@ a {
 }
 
 @media print {
-  :root,
-  body {
+  :root:has(nav[aria-label='CV']),
+  :root:has(nav[aria-label='CV']) body {
     background: #fff !important;
     color-scheme: light;
   }

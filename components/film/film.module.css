@@ -48,6 +48,7 @@
 /* The headline splits apart as the camera moves in */
 .film[data-motion] .hero :is(h1, .badge, .name, .lede, .actions) { opacity: calc(1 - var(--p, 0) * 2.4); }
 .film[data-motion] .hero .actions:focus-within { opacity: 1; }
+.film[data-motion] .hero .pin:focus-within .warning { opacity: 0; }
 .film[data-motion] .hero h1 span { transform: translate3d(calc(var(--p, 0) * -18vw), 0, 0); }
 .film[data-motion] .hero h1 span:nth-child(2) { transform: translate3d(calc(var(--p, 0) * -40vw), 0, 0); }
 .film[data-motion] .hero h1 span:nth-child(3) { transform: translate3d(calc(var(--p, 0) * -8vw), 0, 0); }

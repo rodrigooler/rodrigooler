@@ -8,3 +8,8 @@ public/sitemap.xml
 public/rss.xml
 public/robots.txt
 out
+
+# Source clips for scripts/film-frames.sh
+.film/
+public/og-images/
+public/og-*.jpg

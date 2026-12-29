@@ -76,7 +76,7 @@ export function TerminalPreview({
         <div className="space-y-2 p-5 font-mono text-[0.82rem] leading-[1.75]">
           <p className="text-[color:var(--neon)]">rodrigo@oler:~$ blog status</p>
           <p className="text-white">articles: {totalPosts}</p>
-          <p className="text-[color:var(--muted)]">focus: SEO, React, TailwindCSS, content systems</p>
+          <p className="text-[color:var(--muted)]">focus: security, backend, AI tools, DeFi</p>
           <p className="text-[color:var(--magenta)]">publish mode: static export</p>
           <p className="text-[color:var(--amber)]">current pipeline: Markdown {"->"} build {"->"} sitemap/rss</p>
           <div className="pt-2">

@@ -3,16 +3,17 @@ import path from 'node:path';
 
 import matter from 'gray-matter';
 import { Feed } from 'feed';
+import { ImageResponse } from 'next/og.js';
 import sharp from 'sharp';
 
 const root = process.cwd();
 const postsDirectory = path.join(root, 'content/blog');
 const publicDirectory = path.join(root, 'public');
 const ogDirectory = path.join(publicDirectory, 'og-images');
-const siteUrl = 'https://oler.pages.dev';
-const siteTitle = 'Rodrigo Oler';
-const siteDescription =
-  'Senior software engineer, founder, and CTO focused on scalable products, editorial systems, SEO-first publishing, and fast-moving product teams.';
+const site = JSON.parse(await fs.readFile(path.join(root, 'data/site.json'), 'utf8'));
+const siteUrl = site.url;
+const siteTitle = site.name;
+const siteDescription = site.description;
 
 function comparePostsByDateDesc(a, b) {
   const dateDelta = new Date(b.date).getTime() - new Date(a.date).getTime();
@@ -42,35 +43,6 @@ function escapeXml(value) {
     .replace(/'/g, '&apos;');
 }
 
-function wrapText(text, maxChars = 28, maxLines = 3) {
-  const words = text.split(/\s+/).filter(Boolean);
-  const lines = [];
-  let current = '';
-
-  for (const word of words) {
-    const next = current ? `${current} ${word}` : word;
-    if (next.length <= maxChars || !current) {
-      current = next;
-    } else {
-      lines.push(current);
-      current = word;
-    }
-  }
-
-  if (current) {
-    lines.push(current);
-  }
-
-  if (lines.length > maxLines) {
-    const trimmed = lines.slice(0, maxLines);
-    const last = trimmed[maxLines - 1];
-    trimmed[maxLines - 1] = last.replace(/\s+\S+$/, '') + '...';
-    return trimmed;
-  }
-
-  return lines;
-}
-
 async function readPosts() {
   try {
     const files = await fs.readdir(postsDirectory);
@@ -83,7 +55,6 @@ async function readPosts() {
       const filePath = path.join(postsDirectory, file);
       const raw = await fs.readFile(filePath, 'utf8');
       const { data } = matter(raw);
-      const stat = await fs.stat(filePath);
 
       if (data.draft) continue;
       if (!data.title || !data.description || !data.date || !Array.isArray(data.tags)) continue;
@@ -94,7 +65,8 @@ async function readPosts() {
         description: data.description,
         date: data.date,
         tags: data.tags,
-        lastModified: stat.mtime.toISOString(),
+        canonical: data.canonical,
+        lastModified: new Date(data.updated ?? data.date).toISOString(),
       });
     }
 
@@ -104,130 +76,103 @@ async function readPosts() {
   }
 }
 
-async function fileLastModified(filePath) {
-  try {
-    return (await fs.stat(filePath)).mtime.toISOString();
-  } catch {
-    return new Date().toISOString();
-  }
-}
-
 async function writeFile(filePath, content) {
   await fs.mkdir(path.dirname(filePath), { recursive: true });
   await fs.writeFile(filePath, content, 'utf8');
 }
 
-async function cleanOgImageDirectory() {
-  try {
-    const entries = await fs.readdir(ogDirectory);
-    await Promise.all(
-      entries
-        .filter((file) => file.endsWith('.svg'))
-        .map((file) => fs.rm(path.join(ogDirectory, file), { force: true })),
-    );
-  } catch {
-    // Ignore missing directories; they are created on demand.
-  }
+const share = { width: 1200, height: 630 };
+
+/** The first film frame, with the heart moved to the right and the left side darkened for the text. */
+async function shareBackground() {
+  const heart = await sharp(path.join(publicDirectory, 'film/d/000.webp')).resize({ height: 630 }).toBuffer({ resolveWithObject: true });
+  const shade = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+    <linearGradient id="g"><stop offset="0.3" stop-color="#060507"/><stop offset="0.5" stop-color="#060507" stop-opacity="0.8"/><stop offset="0.8" stop-color="#060507" stop-opacity="0"/></linearGradient>
+    <rect width="1200" height="630" fill="url(#g)"/><rect x="72" y="66" width="13" height="26" fill="#c1121f"/></svg>`;
+  const left = 220;
+  const cut = await sharp(heart.data).extract({ left: heart.info.width - (share.width - left) - 40, top: 0, width: share.width - left, height: 630 }).toBuffer();
+
+  return sharp({ create: { ...share, channels: 3, background: '#060507' } })
+    .composite([{ input: cut, left, top: 0 }, { input: Buffer.from(shade) }])
+    .png()
+    .toBuffer();
 }
 
-function buildOgImage(post) {
-  const lines = wrapText(post.title, 22, 3);
-  const tagLine = post.tags.slice(0, 4).join(' · ').toUpperCase();
-  const safeDescription = escapeXml(post.description);
-  const safeTags = escapeXml(tagLine);
-  const titleFontSize = lines.length === 1 ? 60 : lines.length === 2 ? 54 : 48;
-  const titleLineGap = lines.length === 1 ? 78 : lines.length === 2 ? 72 : 66;
-  const titleTop = lines.length === 1 ? 292 : lines.length === 2 ? 276 : 260;
-  const descriptionTop = lines.length === 1 ? 520 : lines.length === 2 ? 524 : 528;
+const el = (style, children) => ({ type: 'div', props: { style: { display: 'flex', ...style }, children } });
 
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#04060d"/>
-      <stop offset="1" stop-color="#0b1020"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#00ffc8"/>
-      <stop offset="0.5" stop-color="#6e4dff"/>
-      <stop offset="1" stop-color="#ff2d9b"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)" />
-  <rect x="48" y="48" width="1104" height="534" rx="26" fill="#080b14" fill-opacity="0.96" stroke="#00ffc8" stroke-opacity="0.16" />
-  <rect x="80" y="80" width="120" height="6" rx="3" fill="url(#accent)" />
-  <text x="80" y="142" fill="#00ffc8" font-family="Inter, Arial, sans-serif" font-size="24" letter-spacing="4">RODRIGO OLER</text>
-  <text x="80" y="186" fill="#6e7a9f" font-family="Inter, Arial, sans-serif" font-size="18">${escapeXml(siteTitle)} · blog</text>
-  ${lines
-    .map(
-      (line, index) =>
-        `<text x="80" y="${titleTop + index * titleLineGap}" fill="#e8eeff" font-family="Inter, Arial, sans-serif" font-size="${titleFontSize}" font-weight="800">${escapeXml(line)}</text>`,
-    )
-    .join('\n  ')}
-  <text x="80" y="${descriptionTop}" fill="#6e7a9f" font-family="IBM Plex Mono, monospace" font-size="18">${safeDescription}</text>
-  <text x="80" y="560" fill="#00ffc8" font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="1.5">${safeTags}</text>
-</svg>`;
+/** The font file travels with the repo, so CI draws the same image as a laptop. */
+async function writeShareImage(filePath, { background, font, title, label, footer, size }) {
+  const text = new ImageResponse(
+    el({ width: '100%', height: '100%', flexDirection: 'column', justifyContent: 'space-between', padding: '58px 72px', color: '#ede6e3', fontSize: 26 }, [
+      el({ paddingLeft: 30, color: '#d6cecb' }, label),
+      el({ width: 700, fontSize: size, lineHeight: 1.04, letterSpacing: '-0.035em' }, title),
+      el({ color: '#ff8a92' }, footer),
+    ]),
+    { ...share, fonts: [{ name: 'Oler Sans', data: font }] },
+  );
+
+  await sharp(background)
+    .composite([{ input: Buffer.from(await text.arrayBuffer()) }])
+    .jpeg({ quality: 84, mozjpeg: true })
+    .toFile(filePath);
 }
 
-async function writeOgImage(post) {
-  const filePath = path.join(ogDirectory, `${post.slug}.png`);
-  const svg = buildOgImage(post);
-
-  await fs.mkdir(ogDirectory, { recursive: true });
-  await sharp(Buffer.from(svg)).png().toFile(filePath);
-}
-
-async function buildSitemap(posts) {
-  const totalPages = Math.max(1, Math.ceil(posts.length / 6));
-  const latestPostMod = posts[0]?.lastModified ?? new Date().toISOString();
-  const tagMap = new Map();
-
-  const urls = [
-    { loc: `${siteUrl}/`, lastmod: await fileLastModified(path.join(root, 'index.html')) },
-    { loc: `${siteUrl}/blog`, lastmod: latestPostMod },
-    { loc: `${siteUrl}/blog/archive`, lastmod: latestPostMod },
-    { loc: `${siteUrl}/cv`, lastmod: await fileLastModified(path.join(root, 'cv.html')) },
+async function writeShareImages(posts) {
+  const background = await shareBackground();
+  const font = await fs.readFile(path.join(root, 'scripts/fonts/oler-sans.ttf'));
+  const pages = [
+    { file: 'og-home.jpg', title: 'I build the systems money runs through.', footer: 'TypeScript (Bun)  ·  Rust  ·  Blood  ·  PostgreSQL', size: 82 },
+    { file: 'og-cv.jpg', title: 'CTO, 4x co-founder. 14+ years in payments.', footer: 'PrismaPay  ·  Clarian  ·  Onda  ·  Brokerse', size: 74 },
+    { file: 'og-blog.jpg', title: 'Security, backend and AI tools, in writing.', footer: 'oler.pages.dev/blog', size: 74 },
   ];
 
-  for (let page = 2; page <= totalPages; page += 1) {
-    const pagePosts = posts.slice((page - 1) * 6, page * 6);
-    urls.push({
-      loc: `${siteUrl}/blog/page/${page}`,
-      lastmod: pagePosts[0]?.lastModified ?? latestPostMod,
-    });
+  await fs.mkdir(ogDirectory, { recursive: true });
+  for (const { file, ...page } of pages) {
+    await writeShareImage(path.join(publicDirectory, file), { background, font, label: 'Rodrigo Oler, CTO & Software Engineer', ...page });
   }
-
   for (const post of posts) {
-    urls.push({
-      loc: `${siteUrl}/blog/${post.slug}`,
-      lastmod: post.lastModified,
+    await writeShareImage(path.join(ogDirectory, `${post.slug}.jpg`), {
+      background,
+      font,
+      title: post.title,
+      label: 'Rodrigo Oler, blog',
+      footer: post.tags.slice(0, 4).join('  ·  '),
+      size: post.title.length > 60 ? 56 : 66,
     });
-    for (const tag of post.tags) {
-      const slug = slugify(tag);
-      const existing = tagMap.get(slug);
-      if (!existing || new Date(existing.lastmod).getTime() < new Date(post.lastModified).getTime()) {
-        tagMap.set(slug, {
-          loc: `${siteUrl}/blog/tags/${slug}`,
-          lastmod: post.lastModified,
-        });
-      }
-    }
+  }
+}
+
+function buildSitemap(posts) {
+  const latest = posts[0]?.lastModified;
+  const urls = [
+    { loc: `${siteUrl}/` },
+    { loc: `${siteUrl}/cv/` },
+    { loc: `${siteUrl}/blog/`, lastmod: latest },
+    { loc: `${siteUrl}/blog/archive/`, lastmod: latest },
+  ];
+
+  for (let page = 2; page <= Math.ceil(posts.length / site.blog.perPage); page += 1) {
+    urls.push({ loc: `${siteUrl}/blog/page/${page}/`, lastmod: latest });
   }
 
-  urls.push(...tagMap.values());
+  const tags = new Map();
+  for (const post of posts) {
+    // Republished posts name another site as the original, so they do not belong here.
+    if (!post.canonical) urls.push({ loc: `${siteUrl}/blog/${post.slug}/`, lastmod: post.lastModified });
+    for (const slug of new Set(post.tags.map(slugify))) tags.set(slug, [...(tags.get(slug) ?? []), post]);
+  }
 
-  const xml =
+  // Same rule as app/blog/tags/[tag]/page.tsx: a tag with one post is noindex.
+  for (const [slug, tagged] of tags) {
+    if (tagged.length > 1) urls.push({ loc: `${siteUrl}/blog/tags/${slug}/`, lastmod: tagged[0].lastModified });
+  }
+
+  return (
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    urls
-      .map(
-        (entry) =>
-          `  <url><loc>${entry.loc}</loc><lastmod>${entry.lastmod}</lastmod><changefreq>weekly</changefreq><priority>${entry.loc.endsWith('/blog') ? '0.9' : entry.loc.endsWith('/cv') ? '0.7' : '0.8'}</priority></url>`,
-      )
-      .join('\n') +
-    `\n</urlset>\n`;
-
-  return xml;
+    urls.map(({ loc, lastmod }) => `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`).join('\n') +
+    `\n</urlset>\n`
+  );
 }
 
 function buildRobots() {
@@ -237,11 +182,11 @@ function buildRobots() {
 function buildFeed(posts) {
   const feed = new Feed({
     title: `${siteTitle} - Blog`,
-    description: siteDescription,
+    description: site.blog.description,
     id: siteUrl,
     link: siteUrl,
     language: 'en',
-    favicon: `${siteUrl}/favicon.svg`,
+    favicon: `${siteUrl}/favicon.ico`,
     copyright: `Copyright ${new Date().getFullYear()}, Rodrigo Oler`,
     updated: posts[0] ? new Date(posts[0].lastModified) : new Date(),
     feedLinks: {
@@ -253,7 +198,7 @@ function buildFeed(posts) {
     feed.addItem({
       title: post.title,
       id: `${siteUrl}/blog/${post.slug}`,
-      link: `${siteUrl}/blog/${post.slug}`,
+      link: `${siteUrl}/blog/${post.slug}/`,
       description: post.description,
       date: new Date(post.date),
       updated: new Date(post.lastModified),
@@ -265,46 +210,36 @@ function buildFeed(posts) {
 }
 
 function buildLlmTxt(posts) {
-  const lines = [];
-  lines.push(`# ${siteTitle}`);
-  lines.push('');
-  lines.push(siteDescription);
-  lines.push('');
-  lines.push('## Key pages');
-  lines.push(`- ${siteUrl}/`);
-  lines.push(`- ${siteUrl}/blog`);
-  lines.push(`- ${siteUrl}/blog/archive`);
-  lines.push(`- ${siteUrl}/cv`);
-  lines.push(`- ${siteUrl}/rss.xml`);
-  lines.push(`- ${siteUrl}/sitemap.xml`);
-  lines.push('');
-  lines.push('## Recent articles');
-  for (const post of posts.slice(0, 8)) {
-    lines.push(`- ${siteUrl}/blog/${post.slug} — ${post.description}`);
-  }
-  lines.push('');
-  lines.push('## Notes');
-  lines.push('- Blog posts are written in English.');
-  lines.push('- Content is Markdown-first and rendered statically at build time.');
-  lines.push('- Canonical URLs are preserved for republished articles.');
-  lines.push('- Sitemap, RSS, and social images are generated from the same source files.');
+  return `# ${siteTitle}
 
-  return `${lines.join('\n')}\n`;
+> ${siteDescription}
+
+Based in ${site.location}. ${site.availability}
+
+Works with ${site.stack.join(', ')}.
+
+## Key pages
+
+- [Home](${siteUrl}/): work, experience and contact
+- [CV](${siteUrl}/cv/): full work history
+- [Blog](${siteUrl}/blog/): ${site.blog.description}
+- [All articles](${siteUrl}/blog/archive/)
+
+## Articles
+
+${posts.map((post) => `- [${post.title}](${siteUrl}/blog/${post.slug}/): ${post.description}`).join('\n')}
+`;
 }
 
 async function main() {
   const posts = await readPosts();
 
-  await cleanOgImageDirectory();
-
   await writeFile(path.join(publicDirectory, 'robots.txt'), buildRobots());
-  await writeFile(path.join(publicDirectory, 'sitemap.xml'), await buildSitemap(posts));
+  await writeFile(path.join(publicDirectory, 'sitemap.xml'), buildSitemap(posts));
   await writeFile(path.join(publicDirectory, 'rss.xml'), buildFeed(posts));
   await writeFile(path.join(publicDirectory, 'llms.txt'), buildLlmTxt(posts));
 
-  for (const post of posts) {
-    await writeOgImage(post);
-  }
+  await writeShareImages(posts);
 }
 
 main().catch((error) => {

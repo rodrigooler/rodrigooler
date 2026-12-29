@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { SeoJsonLd } from '@/components/seo-jsonld';
+import { absoluteUrl } from '@/lib/seo';
 
 export type BreadcrumbItem = {
   label: string;
@@ -17,7 +18,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
       '@type': 'ListItem',
       position: index + 1,
       name: item.label,
-      item: item.href,
+      item: item.href && absoluteUrl(item.href),
     })),
   };
 

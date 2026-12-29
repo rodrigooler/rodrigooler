@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 
 import { BlogTagPage } from '@/components/blog-page';
 import { getAllTags, getPostsByTag, slugifyTag, tagFromSlug } from '@/lib/blog';
-import { site } from '@/lib/site';
+import { pageMetadata } from '@/lib/seo';
 
 type Params = Promise<{ tag: string }>;
 
@@ -17,12 +17,17 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const tags = await getAllTags();
   const label = tagFromSlug(tag, tags);
 
+  const posts = await getPostsByTag(label);
+
   return {
-    title: `Tag: ${label}`,
-    description: `Articles about ${label} on Rodrigo Oler's blog.`,
-    alternates: {
-      canonical: `${site.url}/blog/tags/${slugifyTag(label)}`,
-    },
+    ...pageMetadata({
+      title: `Articles about ${label}`,
+      description: `Articles about ${label} by Rodrigo Oler, CTO and software engineer, including "${posts[0]?.title}".`,
+      path: `/blog/tags/${slugifyTag(label)}/`,
+      image: '/og-blog.jpg',
+    }),
+    // A tag with one post repeats that post. scripts/generate-seo.mjs keeps the same pages out of the sitemap.
+    robots: posts.length > 1 ? undefined : { index: false, follow: true },
   };
 }
 

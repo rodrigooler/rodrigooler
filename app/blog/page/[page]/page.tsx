@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 
 import { BlogIndexPage } from '@/components/blog-page';
 import { getAllPosts, getAllTags, getPaginatedPosts } from '@/lib/blog';
+import { pageMetadata } from '@/lib/seo';
 import { site } from '@/lib/site';
 
 type Params = Promise<{ page: string }>;
@@ -18,13 +19,12 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { page } = await params;
-  return {
-    title: `Blog page ${page}`,
-    description: site.blog.description,
-    alternates: {
-      canonical: `${site.url}/blog/page/${page}`,
-    },
-  };
+  return pageMetadata({
+    title: `Engineering blog, page ${page}`,
+    description: `Page ${page}. ${site.blog.description}`,
+    path: `/blog/page/${page}/`,
+    image: '/og-blog.jpg',
+  });
 }
 
 export default async function Page({ params }: { params: Params }) {

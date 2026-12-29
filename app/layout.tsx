@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 
 import { SeoJsonLd } from '@/components/seo-jsonld';
+import { absoluteUrl, personId } from '@/lib/seo';
 import { site } from '@/lib/site';
 import './globals.css';
 
@@ -11,38 +12,18 @@ export const metadata: Metadata = {
     default: site.title,
     template: `%s · ${site.name}`,
   },
-  description: site.description,
   applicationName: site.name,
-  authors: [{ name: site.name }],
+  authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   publisher: site.name,
-  alternates: {
-    canonical: site.url,
-  },
-  openGraph: {
-    type: 'website',
-    siteName: site.name,
-    url: site.url,
-    title: site.title,
-    description: site.description,
-    images: [
-      {
-        url: '/og-image.svg',
-        width: 1200,
-        height: 630,
-        alt: site.title,
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: site.title,
-    description: site.description,
-    images: ['/og-image.svg'],
-  },
   icons: {
-    icon: '/favicon.svg',
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+    ],
+    apple: '/apple-touch-icon.png',
   },
+  manifest: '/site.webmanifest',
 };
 
 export const viewport: Viewport = {
@@ -54,22 +35,30 @@ const personJsonLd = {
   '@graph': [
     {
       '@type': 'Person',
-      '@id': `${site.url}/#person`,
+      '@id': personId,
       name: site.name,
-      jobTitle: 'Senior Software Engineer',
+      alternateName: 'Rodrigo Oler Batista Silva',
+      jobTitle: 'CTO & Software Engineer',
       description: site.description,
-      url: site.url,
-      image: `${site.url}/og-image.svg`,
-      sameAs: [site.github, site.linkedin],
-      knowsAbout: site.focus,
+      url: absoluteUrl('/'),
+      image: site.avatar,
+      sameAs: [site.github, site.linkedin, 'https://dev.to/oler'],
+      worksFor: [
+        { '@type': 'Organization', name: 'PrismaPay' },
+        { '@type': 'Organization', name: 'Clarian Finance' },
+      ],
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Unifran' },
+      address: { '@type': 'PostalAddress', addressLocality: 'São Paulo', addressCountry: 'BR' },
+      knowsLanguage: ['pt-BR', 'en'],
+      knowsAbout: [...site.focus, ...site.stack],
     },
     {
       '@type': 'WebSite',
       '@id': `${site.url}/#website`,
-      url: site.url,
+      url: absoluteUrl('/'),
       name: site.name,
       description: site.description,
-      publisher: { '@id': `${site.url}/#person` },
+      publisher: { '@id': personId },
       inLanguage: 'en',
     },
   ],

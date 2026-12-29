@@ -24,18 +24,17 @@ function BlogHero({
           Publishing from Git
         </div>
         <h1 className="mb-4 font-display text-[clamp(3rem,5.5vw,5rem)] font-extrabold leading-[0.95] tracking-[-0.03em]">
-          Writing
+          Writing{' '}
           <span className="block text-[color:var(--neon)] [-webkit-text-stroke:1px_var(--neon)]">
             about shipping.
           </span>
         </h1>
         <p className="mb-7 font-mono text-[0.9rem] tracking-[0.5px] text-[color:var(--muted)]">
-          React · TailwindCSS · <span className="text-[color:var(--magenta)]">Markdown</span> · SEO · Content
-          systems
+          Security · Backend · <span className="text-[color:var(--magenta)]">AI tools</span> · DeFi · Frontend
         </p>
         <p className="mb-9 max-w-[480px] text-[1rem] leading-[1.7] text-[color:var(--muted)]">
-          A technical blog built from Markdown in Git, designed to ship fast, stay searchable, and sit in the same visual
-          system as the original site.
+          Articles by Rodrigo Oler, CTO and software engineer, on JavaScript supply chain security, backend engineering, AI
+          coding tools and crypto price feeds.
         </p>
         <div className="mb-10 flex flex-wrap gap-3">
           <Link
@@ -165,8 +164,8 @@ export function BlogIndexPage({
         </h2>
         <p className="mb-12 max-w-[560px] text-[1rem] leading-[1.6] text-[color:var(--muted)]">
           {isFirstPage
-            ? 'Fresh articles, republished notes, and evergreen technical posts. The list is generated from Markdown at build time.'
-            : 'This page continues the archive with older posts generated from Markdown at build time.'}
+            ? 'The newest articles, from incident write-ups to short fixes.'
+            : 'Older articles, from incident write-ups to short fixes.'}
         </p>
 
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -200,7 +199,7 @@ export function BlogIndexPage({
           Search by focus area.
         </h2>
         <p className="mb-12 max-w-[560px] text-[1rem] leading-[1.6] text-[color:var(--muted)]">
-          Clusters that are easy to scan, easy to link, and easy to keep fresh.
+          Every topic covered so far, with the number of articles in each.
         </p>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
           {tags.map((item) => (
@@ -222,7 +221,7 @@ export function BlogIndexPage({
           Every post in one place.
         </h2>
         <p className="mb-12 max-w-[560px] text-[1rem] leading-[1.6] text-[color:var(--muted)]">
-          A searchable archive with the same visual DNA as the original site.
+          The latest articles. The full list is in the archive.
         </p>
         <div className="grid gap-4 md:grid-cols-2">
           {posts.slice(0, 4).map((post) => (
@@ -263,11 +262,11 @@ export function BlogTagPage({
           {breadcrumbs.length ? <Breadcrumbs items={breadcrumbs} /> : null}
           <SectionLabel>Topic archive</SectionLabel>
           <h1 className="font-display text-[clamp(3rem,5.5vw,5rem)] font-extrabold leading-[0.95] tracking-[-0.03em]">
-            Posts tagged
+            Posts tagged{' '}
             <span className="block text-[color:var(--neon)] [-webkit-text-stroke:1px_var(--neon)]">{tagLabel}.</span>
           </h1>
           <p className="mt-6 max-w-3xl text-[1rem] leading-[1.7] text-[color:var(--muted)]">
-            Grouped for readers and search engines. Same content architecture, same visual language.
+            {posts.length === 1 ? 'One article' : `${posts.length} articles`} about {tagLabel} by Rodrigo Oler, CTO and software engineer.
           </p>
         </div>
       </section>
@@ -301,11 +300,11 @@ export function BlogArchivePage({ posts }: { posts: BlogPostMeta[] }) {
           <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }, { label: 'Archive', href: '/blog/archive' }]} />
           <SectionLabel>Archive</SectionLabel>
           <h1 className="font-display text-[clamp(3rem,5.5vw,5rem)] font-extrabold leading-[0.95] tracking-[-0.03em]">
-            Every post in one
+            Every post in one{' '}
             <span className="block text-[color:var(--neon)] [-webkit-text-stroke:1px_var(--neon)]">place.</span>
           </h1>
           <p className="mt-6 max-w-3xl text-[1rem] leading-[1.7] text-[color:var(--muted)]">
-            Browse the full history in the same system as the rest of the site.
+            Every article by Rodrigo Oler, newest first.
           </p>
         </div>
       </section>

@@ -2,15 +2,15 @@ import type { Metadata } from 'next';
 
 import { BlogIndexPage } from '@/components/blog-page';
 import { getAllPosts, getAllTags, getPaginatedPosts } from '@/lib/blog';
+import { pageMetadata } from '@/lib/seo';
 import { site } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Blog',
+export const metadata: Metadata = pageMetadata({
+  title: site.blog.title,
   description: site.blog.description,
-  alternates: {
-    canonical: `${site.url}/blog`,
-  },
-};
+  path: '/blog/',
+  image: '/og-blog.jpg',
+});
 
 export default async function Page() {
   const [allPosts, pageData, tags] = await Promise.all([getAllPosts(), getPaginatedPosts(1), getAllTags()]);

@@ -21,6 +21,7 @@ export type PostFrontmatter = {
   featured?: boolean;
   draft?: boolean;
   devtoBody?: string;
+  updated?: string;
 };
 
 export type BlogPostMeta = PostFrontmatter & {
@@ -59,7 +60,6 @@ function parseFrontmatter(filePath: string) {
   const { content, data } = matter(raw);
   const frontmatter = data as Partial<PostFrontmatter>;
   const stats = readingTime(content);
-  const lastModified = fs.statSync(filePath).mtime.toISOString();
 
   if (!frontmatter.title || !frontmatter.description || !frontmatter.date || !frontmatter.tags) {
     throw new Error(`Invalid blog frontmatter in ${filePath}`);
@@ -81,7 +81,8 @@ function parseFrontmatter(filePath: string) {
       readingTime: stats.text,
       readingMinutes: Math.max(1, Math.round(stats.minutes)),
       excerpt: frontmatter.description,
-      lastModified,
+      // File times are the checkout time in CI, which would mark every post as edited on each deploy.
+      lastModified: new Date(frontmatter.updated ?? frontmatter.date).toISOString(),
     } satisfies BlogPostMeta,
   };
 }

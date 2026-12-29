@@ -1,0 +1,54 @@
+.shell { min-height: 100vh; padding: 88px 24px 72px; background: #060507; font-family: var(--font-mona), sans-serif; }
+.bar { position: fixed; inset: 0 0 auto; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 12px clamp(20px, 6vw, 86px); background: rgba(6, 5, 7, 0.94); font: 500 0.85rem 'JetBrains Mono', monospace; color: #ff8a92; }
+.bar a { padding: 8px 0; }
+.bar .download { padding: 10px 18px; background: #c1121f; color: #fff; }
+.bar .download:hover { background: #a30d18; }
+.shell a:focus-visible { outline: 2px solid #ff2e3e; outline-offset: 3px; }
+
+/* The sheet. Sizes are in pt, so the screen shows what the PDF prints. */
+.page { box-sizing: border-box; width: 210mm; max-width: 100%; margin: 0 auto; padding: 14mm 15mm; background: #fff; color: #1b1615; font-size: 9pt; line-height: 1.45; }
+.page p { margin: 0; }
+.header { display: grid; grid-template-columns: 1fr auto; gap: 10pt 20pt; align-items: center; }
+.header h1 { font-size: 23pt; font-weight: 560; font-stretch: 108%; line-height: 1.05; letter-spacing: -0.03em; }
+.header .title { margin-top: 5pt; font-size: 11pt; color: #a30d18; }
+.header img { width: 48pt; height: 48pt; border-radius: 50%; object-fit: cover; }
+.header address { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2pt 14pt; padding-top: 8pt; border-top: 1.5pt solid #1b1615; font-style: normal; font-size: 8.5pt; color: #4d4442; }
+.page .summary { margin-top: 11pt; font-size: 9.6pt; line-height: 1.5; }
+.numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14pt; margin: 12pt 0 0; }
+.numbers div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.numbers dd { margin: 0; font-size: 17pt; font-weight: 520; font-stretch: 110%; line-height: 1.1; letter-spacing: -0.035em; color: #a30d18; }
+.numbers dt { margin-top: 2pt; font-size: 8pt; line-height: 1.35; color: #4d4442; }
+.page h2 { margin: 15pt 0 7pt; padding-bottom: 3pt; border-bottom: 0.75pt solid #d9cfcc; font-size: 11.5pt; font-weight: 580; letter-spacing: -0.01em; break-after: avoid; }
+.page h3 { font-size: 9.4pt; font-weight: 620; line-height: 1.4; }
+.row, .line { display: grid; grid-template-columns: 38mm 1fr; gap: 0 6mm; break-inside: avoid; }
+.row + .row { margin-top: 9pt; }
+.line + .line { margin-top: 2.5pt; }
+.page .meta { font-size: 8.2pt; font-weight: 400; line-height: 1.5; color: #655b58; }
+.role { font-size: 9.4pt; font-weight: 620; }
+.page ul { margin: 2pt 0 0; padding: 0 0 0 10pt; list-style: disc; }
+.page li { margin-bottom: 1.6pt; }
+.page li::marker { color: #a30d18; }
+.line a { text-decoration: underline; text-decoration-color: #a30d18; text-underline-offset: 2pt; }
+
+@media screen and (max-width: 700px) {
+  .shell { padding: 64px 0 0; }
+  .page { padding: 32px 20px 56px; font-size: 1rem; }
+  .header h1 { font-size: 1.9rem; }
+  .header .title, .page .summary { font-size: 1.05rem; }
+  .header address { flex-direction: column; font-size: 0.95rem; gap: 6px; }
+  .numbers { grid-template-columns: 1fr 1fr; }
+  .numbers dd { font-size: 1.7rem; }
+  .numbers dt, .page .meta { font-size: 0.88rem; }
+  .page h2 { margin-top: 40px; font-size: 1.3rem; }
+  .page h3, .role { font-size: 1.05rem; }
+  .row, .line { grid-template-columns: 1fr; gap: 6px; }
+  .row + .row { margin-top: 30px; }
+  .line + .line { margin-top: 14px; }
+}
+
+@media print {
+  .bar { display: none; }
+  /* Chrome drops the spaces from a variable font's text in a PDF, and recruiting systems then read glued words. */
+  .shell { min-height: 0; padding: 0; background: none; font-family: 'Helvetica Neue', Arial, sans-serif; }
+  .page { width: auto; padding: 0; }
+}

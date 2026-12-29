@@ -1,7 +1,7 @@
 {
   "name": "Rodrigo Oler",
-  "title": "Rodrigo Oler — CTO · 4x Co-Founder · 3x CTO",
-  "description": "CTO, 4x co-founder, and senior software engineer focused on scalable products, editorial systems, SEO-first publishing, and fast-moving product teams.",
+  "title": "Rodrigo Oler · CTO & Software Engineer, Payments & Fintech",
+  "description": "CTO, 4x co-founder and software engineer. 14+ years building payment infrastructure: ledgers, PIX, crypto rails. TypeScript (Bun), Rust and Blood.",
   "url": "https://oler.pages.dev",
   "locale": "en",
   "email": "roodrigoprogrammer@gmail.com",
@@ -10,7 +10,8 @@
   "avatar": "https://github.com/rodrigooler.png",
   "location": "São Paulo, Brazil",
   "availability": "Open to senior/lead engineering, founding teams, and selective consulting.",
-  "focus": ["TypeScript", "React", "Next.js", "SEO", "AI", "Web3"],
+  "focus": ["Payment infrastructure", "Double-entry ledgers", "PIX", "Core banking", "Banking as a Service", "Crypto custody", "OTC trading", "Anti-money laundering"],
+  "stack": ["TypeScript", "Bun", "Rust", "Blood", "Node.js", "Python", "ReScript", "PostgreSQL", "RabbitMQ", "AWS", "Solana", "Next.js"],
   "metrics": [
     { "value": "14+", "label": "years shipping" },
     { "value": "4x", "label": "founder" },
@@ -127,8 +128,8 @@
     }
   ],
   "blog": {
-    "title": "Writing about shipping, systems, and SEO",
-    "description": "A technical blog built around Markdown, internal linking, and consistent publishing.",
+    "title": "Engineering blog: security, backend and AI tools",
+    "description": "Articles by Rodrigo Oler, CTO and software engineer, on JavaScript supply chain security, backend engineering, AI coding tools and crypto price feeds.",
     "perPage": 6
   }
 }
